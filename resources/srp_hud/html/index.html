@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  srp_hud :: html/index.html
+  NUI root for the status + vehicle HUD.
+  Layout: both clusters sit bottom-right. The vehicle cluster floats above the
+  status cluster. Everything is hidden by default and revealed via NUI messages.
+  Pure vanilla HTML/CSS/JS - no framework, no build step.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>srp_hud</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- #hud-root is toggled by the 'hudVisible' message -->
+    <div id="hud-root" class="hidden">
+
+        <!-- VEHICLE CLUSTER (bottom-right, above the status cluster) -->
+        <div id="vehicle-cluster" class="hidden">
+            <div class="veh-top">
+                <div class="speed-block">
+                    <span id="veh-speed" class="speed-value">0</span>
+                    <span id="veh-unit" class="speed-unit">km/h</span>
+                </div>
+                <div class="veh-meta">
+                    <div class="gear-block">
+                        <span class="meta-label">GEAR</span>
+                        <span id="veh-gear" class="gear-value">N</span>
+                    </div>
+                    <div id="belt-indicator" class="belt off">
+                        <span class="belt-dot"></span>
+                        <span id="belt-text" class="belt-text">BELT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fuel + engine as compact rounded bars -->
+            <div class="veh-bars">
+                <div class="vbar" data-key="fuel">
+                    <span class="vbar-icon">F</span>
+                    <div class="vbar-track"><div id="bar-fuel" class="vbar-fill fuel"></div></div>
+                </div>
+                <div class="vbar" data-key="engine">
+                    <span class="vbar-icon">E</span>
+                    <div class="vbar-track"><div id="bar-engine" class="vbar-fill engine"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS CLUSTER (bottom-right) -->
+        <div id="status-cluster">
+            <!-- Each status is a circular ring icon with a thin fill arc.
+                 We keep it minimal: an icon glyph + a rounded vertical bar. -->
+            <div class="status-pill" id="pill-health">
+                <span class="pill-icon">+</span>
+                <div class="pill-track"><div id="bar-health" class="pill-fill health"></div></div>
+            </div>
+            <div class="status-pill" id="pill-armor">
+                <span class="pill-icon">#</span>
+                <div class="pill-track"><div id="bar-armor" class="pill-fill armor"></div></div>
+            </div>
+            <div class="status-pill" id="pill-hunger">
+                <span class="pill-icon">H</span>
+                <div class="pill-track"><div id="bar-hunger" class="pill-fill hunger"></div></div>
+            </div>
+            <div class="status-pill" id="pill-thirst">
+                <span class="pill-icon">W</span>
+                <div class="pill-track"><div id="bar-thirst" class="pill-fill thirst"></div></div>
+            </div>
+            <div class="status-pill hidden" id="pill-stress">
+                <span class="pill-icon">!</span>
+                <div class="pill-track"><div id="bar-stress" class="pill-fill stress"></div></div>
+            </div>
+            <div class="status-pill hidden" id="pill-stamina">
+                <span class="pill-icon">~</span>
+                <div class="pill-track"><div id="bar-stamina" class="pill-fill stamina"></div></div>
+            </div>
+            <!-- Oxygen only shown underwater -->
+            <div class="status-pill hidden" id="pill-oxygen">
+                <span class="pill-icon">O</span>
+                <div class="pill-track"><div id="bar-oxygen" class="pill-fill oxygen"></div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

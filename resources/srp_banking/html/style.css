@@ -1,0 +1,306 @@
+/*
+    srp_banking - html/style.css
+    Clean, modern dark banking theme. Centered card, accent gradient, responsive inputs.
+    The .hidden utility class toggles the whole app and individual panels/banners.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Full-screen centering layer */
+#app {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    width: 420px;
+    max-width: 92vw;
+    background: #14171f;
+    border: 1px solid #232838;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    color: #e7eaf2;
+    animation: pop 0.18s ease-out;
+}
+
+@keyframes pop {
+    from { transform: scale(0.96); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #1f6feb 0%, #1248a8 100%);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 26px;
+}
+
+.card-header h1 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 11px;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Balances */
+.balances {
+    display: flex;
+    gap: 12px;
+    padding: 18px 20px 6px;
+}
+
+.balance-box {
+    flex: 1;
+    background: #1b1f2b;
+    border: 1px solid #262c3d;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.balance-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8b93a7;
+}
+
+.balance-amount {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.balance-box.cash .balance-amount { color: #3fb950; }
+.balance-box.bank .balance-amount { color: #58a6ff; }
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 14px 20px 0;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #8b93a7;
+    padding: 10px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover { color: #c9d1e0; }
+
+.tab-btn.active {
+    color: #fff;
+    border-bottom-color: #1f6feb;
+}
+
+/* Status banner */
+.status {
+    margin: 14px 20px 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.status.error {
+    background: rgba(248, 81, 73, 0.15);
+    color: #ff7b72;
+    border: 1px solid rgba(248, 81, 73, 0.35);
+}
+
+.status.success {
+    background: rgba(63, 185, 80, 0.15);
+    color: #56d364;
+    border: 1px solid rgba(63, 185, 80, 0.35);
+}
+
+/* Panels */
+.tab-panel {
+    display: none;
+    padding: 18px 20px 22px;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.field-label {
+    display: block;
+    font-size: 12px;
+    color: #8b93a7;
+    margin-bottom: 8px;
+    margin-top: 4px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    background: #1b1f2b;
+    border: 1px solid #262c3d;
+    border-radius: 10px;
+    padding: 0 12px;
+    margin-bottom: 16px;
+}
+
+.input-row:focus-within {
+    border-color: #1f6feb;
+}
+
+.currency {
+    color: #8b93a7;
+    font-size: 16px;
+    margin-right: 6px;
+}
+
+.input-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #e7eaf2;
+    font-size: 16px;
+    padding: 12px 0;
+}
+
+/* Hide number-input spinners for a cleaner look */
+.input-row input[type=number]::-webkit-inner-spin-button,
+.input-row input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.primary-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #1f6feb 0%, #1248a8 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.05s;
+}
+
+.primary-btn:hover { filter: brightness(1.1); }
+.primary-btn:active { transform: translateY(1px); }
+.primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* History */
+.history-list {
+    list-style: none;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-thumb {
+    background: #2b3242;
+    border-radius: 3px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px;
+    border-bottom: 1px solid #20252f;
+}
+
+.history-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.history-type {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.history-date {
+    font-size: 11px;
+    color: #6b7385;
+}
+
+.history-amount {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.history-amount.in  { color: #3fb950; }
+.history-amount.out { color: #ff7b72; }
+
+.history-empty {
+    text-align: center;
+    color: #6b7385;
+    font-size: 13px;
+    padding: 24px 0;
+}

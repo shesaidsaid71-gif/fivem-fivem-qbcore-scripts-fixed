@@ -1,0 +1,223 @@
+/*
+    srp_dispatch / html/style.css
+    Clean dark MDT styling. The body is transparent so the game shows through;
+    only the #mdt card is visible. Priority colours come from CSS classes set in JS.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---- Panel shell ---- */
+.mdt {
+    position: absolute;
+    top: 50%;
+    right: 3vw;
+    transform: translateY(-50%);
+    width: 420px;
+    max-height: 80vh;
+    background: #14171d;
+    border: 1px solid #232833;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    color: #e7ebf1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mdt__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #1b1f27;
+    border-bottom: 1px solid #232833;
+}
+
+.mdt__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 14px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2fd27a;
+    box-shadow: 0 0 8px #2fd27a;
+}
+
+.mdt__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #8b94a4;
+}
+
+/* ---- List ---- */
+.mdt__list {
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mdt__list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.mdt__list::-webkit-scrollbar-thumb {
+    background: #2a303b;
+    border-radius: 4px;
+}
+
+.mdt__empty {
+    padding: 28px 18px;
+    text-align: center;
+    color: #6c7484;
+    font-size: 13px;
+}
+
+/* ---- Call card ---- */
+.call {
+    position: relative;
+    background: #1a1e26;
+    border: 1px solid #242a35;
+    border-left: 4px solid #4d9aff;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.call--p1 { border-left-color: #ff4d4d; }
+.call--p2 { border-left-color: #ffb84d; }
+.call--p3 { border-left-color: #4d9aff; }
+
+.call__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.call__code {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    color: #14171d;
+}
+
+.badge--p1 { background: #ff4d4d; }
+.badge--p2 { background: #ffb84d; }
+.badge--p3 { background: #4d9aff; }
+
+.call__time {
+    font-size: 11px;
+    color: #7b8494;
+}
+
+.call__title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.call__desc {
+    font-size: 12px;
+    color: #aab2c0;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+.call__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: #7b8494;
+}
+
+.call__status {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.call__status--enroute { color: #ffb84d; }
+.call__status--pending { color: #ff7676; }
+
+/* ---- Buttons ---- */
+.call__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    flex: 1;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e7ebf1;
+    background: #2a313d;
+    transition: background 0.12s ease, transform 0.05s ease;
+}
+
+.btn:hover { background: #343d4c; }
+.btn:active { transform: translateY(1px); }
+
+.btn--wp { background: #2d3b52; }
+.btn--wp:hover { background: #38496a; }
+
+.btn--respond { background: #1f4a36; }
+.btn--respond:hover { background: #276044; }
+
+.btn--close { background: #4a2330; }
+.btn--close:hover { background: #5f2c3d; }
+
+.btn--ghost {
+    flex: none;
+    background: transparent;
+    color: #8b94a4;
+    padding: 4px 8px;
+    font-size: 14px;
+}
+
+.btn--ghost:hover {
+    background: #2a313d;
+    color: #fff;
+}

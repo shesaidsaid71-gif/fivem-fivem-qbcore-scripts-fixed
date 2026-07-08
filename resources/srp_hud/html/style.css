@@ -1,0 +1,263 @@
+/*
+  srp_hud :: html/style.css
+  Clean, modern, minimal HUD styling.
+  - Transparent background (FiveM NUI sits over the game).
+  - Both clusters bottom-right; vehicle cluster stacks above the status cluster.
+  - Rounded bars, soft glass panels, subtle glow. No images required.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    color: #f2f5f8;
+}
+
+/* Generic hide utility toggled from JS */
+.hidden {
+    display: none !important;
+}
+
+/* ---- Root: anchor everything bottom-right ---- */
+#hud-root {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    pointer-events: none; /* HUD never blocks game input */
+}
+
+/* =========================================================
+   VEHICLE CLUSTER
+   ========================================================= */
+#vehicle-cluster {
+    width: 220px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(16, 20, 28, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 0.18s ease-out;
+}
+
+.veh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.speed-block {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.speed-value {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.speed-unit {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9aa6b4;
+    text-transform: uppercase;
+}
+
+.veh-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.gear-block {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.meta-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #7c8896;
+    letter-spacing: 1px;
+}
+
+.gear-value {
+    font-size: 16px;
+    font-weight: 700;
+    min-width: 18px;
+    text-align: center;
+    color: #e8edf2;
+}
+
+/* Seatbelt indicator: red dot when off, green when on */
+.belt {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.15s ease;
+}
+
+.belt-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transition: all 0.15s ease;
+}
+
+.belt.off {
+    background: rgba(229, 57, 53, 0.16);
+    color: #ff8a85;
+}
+.belt.off .belt-dot {
+    background: #e53935;
+    box-shadow: 0 0 7px #e53935;
+    animation: pulse 1s infinite;
+}
+
+.belt.on {
+    background: rgba(67, 199, 122, 0.16);
+    color: #8ff0b8;
+}
+.belt.on .belt-dot {
+    background: #43c77a;
+    box-shadow: 0 0 7px #43c77a;
+}
+
+/* Fuel + engine horizontal rounded bars */
+.veh-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vbar-icon {
+    font-size: 11px;
+    font-weight: 700;
+    width: 12px;
+    text-align: center;
+    color: #9aa6b4;
+}
+
+.vbar-track {
+    flex: 1;
+    height: 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.vbar-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 6px;
+    transform-origin: left center;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.vbar-fill.fuel   { background: linear-gradient(90deg, #ffb347, #ffcc66); }
+.vbar-fill.engine { background: linear-gradient(90deg, #4fc3f7, #81d4fa); }
+
+/* When fuel/engine get low, JS adds .low for a red warning gradient */
+.vbar-fill.low { background: linear-gradient(90deg, #e53935, #ff6f60) !important; }
+
+/* =========================================================
+   STATUS CLUSTER
+   ========================================================= */
+#status-cluster {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+/* Each status: a small vertical rounded bar with an icon underneath */
+.status-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    animation: fadeUp 0.18s ease-out;
+}
+
+.pill-track {
+    width: 8px;
+    height: 60px;
+    border-radius: 6px;
+    background: rgba(16, 20, 28, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end; /* fill grows from the bottom up */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.pill-fill {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    transition: height 0.25s ease;
+}
+
+.pill-icon {
+    font-size: 11px;
+    font-weight: 800;
+    color: #c2ccd6;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Per-status colors */
+.pill-fill.health  { background: linear-gradient(180deg, #ff7b72, #e53935); }
+.pill-fill.armor   { background: linear-gradient(180deg, #82b1ff, #2962ff); }
+.pill-fill.hunger  { background: linear-gradient(180deg, #ffcc66, #ff9800); }
+.pill-fill.thirst  { background: linear-gradient(180deg, #80d8ff, #00b0ff); }
+.pill-fill.stress  { background: linear-gradient(180deg, #d77bff, #8e24aa); }
+.pill-fill.stamina { background: linear-gradient(180deg, #a5f3c2, #43c77a); }
+.pill-fill.oxygen  { background: linear-gradient(180deg, #b3e5fc, #29b6f6); }
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}

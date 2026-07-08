@@ -1,0 +1,98 @@
+<!--
+    srp_banking - html/index.html
+    The banking NUI. Hidden by default; shown when the client sends an "open" message.
+    Pure vanilla JS (script.js) drives all interactivity. No external frameworks.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>srp_banking</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Root wrapper is hidden until the client posts { action: 'open' }. -->
+    <div id="app" class="hidden">
+        <div class="card">
+            <!-- Header: bank/ATM label + close button -->
+            <header class="card-header">
+                <div class="brand">
+                    <span class="brand-icon">&#127974;</span>
+                    <div>
+                        <h1 id="bank-label">Bank Terminal</h1>
+                        <p class="subtitle">Secure Banking</p>
+                    </div>
+                </div>
+                <button id="btn-close" class="icon-btn" title="Close">&times;</button>
+            </header>
+
+            <!-- Balance summary cards -->
+            <section class="balances">
+                <div class="balance-box cash">
+                    <span class="balance-label">Cash</span>
+                    <span id="cash-value" class="balance-amount">$0</span>
+                </div>
+                <div class="balance-box bank">
+                    <span class="balance-label">Bank</span>
+                    <span id="bank-value" class="balance-amount">$0</span>
+                </div>
+            </section>
+
+            <!-- Tab buttons -->
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="deposit">Deposit</button>
+                <button class="tab-btn" data-tab="withdraw">Withdraw</button>
+                <button class="tab-btn" data-tab="transfer" id="tab-transfer">Transfer</button>
+                <button class="tab-btn" data-tab="history">History</button>
+            </nav>
+
+            <!-- Status / error banner -->
+            <div id="status" class="status hidden"></div>
+
+            <!-- Deposit tab -->
+            <section class="tab-panel active" data-panel="deposit">
+                <label class="field-label" for="deposit-amount">Amount to deposit</label>
+                <div class="input-row">
+                    <span class="currency">$</span>
+                    <input id="deposit-amount" type="number" min="1" step="1" placeholder="0" />
+                </div>
+                <button id="btn-deposit" class="primary-btn">Deposit to bank</button>
+            </section>
+
+            <!-- Withdraw tab -->
+            <section class="tab-panel" data-panel="withdraw">
+                <label class="field-label" for="withdraw-amount">Amount to withdraw</label>
+                <div class="input-row">
+                    <span class="currency">$</span>
+                    <input id="withdraw-amount" type="number" min="1" step="1" placeholder="0" />
+                </div>
+                <button id="btn-withdraw" class="primary-btn">Withdraw to cash</button>
+            </section>
+
+            <!-- Transfer tab -->
+            <section class="tab-panel" data-panel="transfer">
+                <label class="field-label" for="transfer-target">Recipient State ID (citizen id)</label>
+                <div class="input-row">
+                    <input id="transfer-target" type="text" placeholder="e.g. ABC12345" />
+                </div>
+                <label class="field-label" for="transfer-amount">Amount to transfer</label>
+                <div class="input-row">
+                    <span class="currency">$</span>
+                    <input id="transfer-amount" type="number" min="1" step="1" placeholder="0" />
+                </div>
+                <button id="btn-transfer" class="primary-btn">Send transfer</button>
+            </section>
+
+            <!-- History tab -->
+            <section class="tab-panel" data-panel="history">
+                <ul id="history-list" class="history-list">
+                    <li class="history-empty">No transactions yet.</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

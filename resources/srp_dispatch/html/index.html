@@ -1,0 +1,37 @@
+<!--
+    srp_dispatch / html/index.html
+    The MDT panel shell. Hidden by default; the client toggles visibility via the
+    NUI message protocol (action='open' shows it, 'closeMdt' callback hides it).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SRP Dispatch MDT</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Root container is hidden until the client sends action='open'. -->
+    <div id="mdt" class="mdt hidden">
+        <div class="mdt__header">
+            <div class="mdt__title">
+                <span class="dot"></span>
+                <span>DISPATCH MDT</span>
+            </div>
+            <div class="mdt__meta">
+                <span id="call-count">0 active</span>
+                <button id="close-btn" class="btn btn--ghost" title="Close (ESC)">✕</button>
+            </div>
+        </div>
+
+        <!-- Call list is rendered here by script.js. -->
+        <div id="call-list" class="mdt__list"></div>
+
+        <!-- Shown when there are no active calls. -->
+        <div id="empty" class="mdt__empty hidden">No active calls. All quiet on the radio.</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# --- Node / build artifacts ---------------------------------------------------
+# Dependencies are never committed; they are restored with `npm install`.
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+.vite/
+
+# IMPORTANT: the built NUI bundle (resources/srp_inventory/web/dist) is committed
+# on purpose so the inventory resource runs without a build step. Do NOT ignore it.
+
+# --- Editor / OS --------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Logs ---------------------------------------------------------------------
+*.log
